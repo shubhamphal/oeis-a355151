@@ -1,0 +1,251 @@
+version: "v0.4"
+
+project:
+  name: oeis-a355151
+  description: >-
+    Lean 4 formalization resolving Paul D. Hanna's 2022 parity and modulo-4
+    congruence conjectures (C.1)-(C.3) on OEIS sequence A355151 and companion
+    sequence A354651 within the one-parameter Mobius-Jacobi reversion family
+    A^(u)(x) = C(x / (1 + u x)), where C(x) is the compositional inverse of the
+    alternating half-theta series h(x) = sum_{n >= 1} (-1)^(n-1) x^(n^2) (sign-
+    conjugate to Vladimir Reshetnikov's OEIS sequence A259938): proves single-
+    monomial modulo-8 localization of the even-square lift w(z), 2-adic shift
+    congruences and the sharp 8-periodic valuation bound (1, 0, 1, 2, 0, 1, 3, 2)
+    on c_r (including c_38 == 8 (mod 16)), octic 6-way parity constancy across
+    all odd u with unconditional Cartier-operator infinitude of both parity
+    values, modulo-4 prefix-sum laws and modulo-8 octad and hexadecad
+    supercongruences for all odd u, complementary 3-adic shift and 5-term
+    recurrence laws for C(x) and A^(u)(x) (3 not dividing u), and first-
+    principles Jacobi triple-product, Euler cube, and two- and four-square
+    Lambert-series identities in Z[[x]].
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.CO
+    - math.NT
+  msc2020:
+    - "05A15"
+    - "11B65"
+    - "11F27"
+    - "11P83"
+    - "33E05"
+
+sources:
+  - type: database
+    title: "Sequence A355151 in The On-Line Encyclopedia of Integer Sequences"
+    authors:
+      - Paul D. Hanna
+    id: "https://oeis.org/A355151"
+    location: "https://oeis.org/A355151 (Conjectures C.1-C.3 and Formulas 1-5)"
+    relationship: background
+    note: >-
+      OEIS entry A355151 (June 21, 2022), defining A(x) = sum_{n >= 1} a(n) x^n
+      by (1 - x) / (1 + x) = sum_{n = -oo..+oo} (-1)^n A(x)^(n^2) and posing
+      conjectures (C.1) a(4n) == 0 (mod 2), (C.2) a(4n+1) == a(4n+2) == a(4n+3)
+      (mod 2), and (C.3) a(4n+1) == a(4n+3) (mod 4) for all n >= 0, together
+      with companion entry A354651 by Paul D. Hanna (June 18, 2022,
+      https://oeis.org/A354651) and series-reversion entry A259938 by Vladimir
+      Reshetnikov (July 9, 2015, https://oeis.org/A259938).
+    author_endorsement: not-contacted
+  - type: original-proof
+    title: "Arithmetic of Mobius-Jacobi reversion series and the congruence conjectures of Hanna on OEIS A355151"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/oeis_a355151.pdf"
+    relationship: other
+    note: >-
+      Companion exposition bundled at paper/oeis_a355151.tex and
+      paper/oeis_a355151.pdf with line-anchored correspondence to
+      OeisA355151.lean.
+    license: Apache-2.0
+    author_endorsement: participated
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 15 exported
+    theorems against Challenge.lean.
+
+alignment:
+  namespace: OeisA355151
+  entrypoints:
+    - OeisA355151.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: OeisA355151.thetaFour
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.4))"
+      note: "OeisA355151.lean:L118. Jacobi theta series phi(-x) = 1 + 2 sum_{n >= 1} (-1)^n x^(n^2) in PowerSeries Z."
+    - lean: OeisA355151.halfTheta
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.4))"
+      note: "OeisA355151.lean:L122. Alternating half-theta series h(x) = sum_{n >= 1} (-1)^(n-1) x^(n^2)."
+    - lean: OeisA355151.unsignedHalfTheta
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.4))"
+      note: "OeisA355151.lean:L126. Unsigned half-theta series sum_{n >= 1} x^(n^2) underlying OEIS A259938."
+    - lean: OeisA355151.oddSquareTheta
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.7))"
+      note: "OeisA355151.lean:L130. Odd-square subseries h_odd(x) = sum_{m >= 0} x^((2m+1)^2)."
+    - lean: OeisA355151.ramanujanPsi
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.7))"
+      note: "OeisA355151.lean:L134. Ramanujan triangular-number series psi(q) = sum_{m >= 0} q^(m(m+1)/2)."
+    - lean: OeisA355151.thetaSumSeries
+      source: "paper/oeis_a355151.pdf (Section 2.1)"
+      note: "OeisA355151.lean:L138. Bilateral theta-substitution operator 1 + 2 sum_{n >= 1} (-1)^n A^(n^2)."
+    - lean: OeisA355151.jacobiThetaFourProd
+      source: "paper/oeis_a355151.pdf (Theorem 1.5, eq. (1.15))"
+      note: "OeisA355151.lean:L142. Formal Jacobi infinite product prod_{n >= 1} (1 - x^(2n))(1 - x^(2n-1))^2."
+    - lean: OeisA355151.eulerCubeProd
+      source: "paper/oeis_a355151.pdf (Theorem 1.5, eq. (1.15))"
+      note: "OeisA355151.lean:L146. Formal cube of the Euler product prod_{n >= 1} (1 - x^n)^3."
+    - lean: OeisA355151.lambertTwoSq
+      source: "paper/oeis_a355151.pdf (Theorem 1.5, eq. (1.16))"
+      note: "OeisA355151.lean:L150. Two-square Lambert series 1 + 4 sum_{n >= 1} (-1)^n x^(2n-1) / (1 + x^(2n-1))."
+    - lean: OeisA355151.lambertFourSq
+      source: "paper/oeis_a355151.pdf (Theorem 1.5, eq. (1.16))"
+      note: "OeisA355151.lean:L154. Four-square Lambert series 1 + 8 sum_{n >= 1} (-1)^n n x^n / (1 + x^n)."
+    - lean: OeisA355151.IsA355151Seq
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.1); Corollary 1.3)"
+      note: "OeisA355151.lean:L158. Defining predicate for the OEIS A355151 coefficient sequence."
+    - lean: OeisA355151.IsA354651Seq
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.3); Corollary 1.3)"
+      note: "OeisA355151.lean:L162. Defining predicate for the OEIS A354651 coefficient sequence."
+    - lean: OeisA355151.ramanujanPsiInv
+      source: "paper/oeis_a355151.pdf (Section 2.2)"
+      note: "OeisA355151.lean:L179. Multiplicative inverse psi(q)^(-1) in PowerSeries Z."
+    - lean: OeisA355151.halfThetaRevCoeff
+      source: "paper/oeis_a355151.pdf (Section 2.1, eq. (2.1))"
+      note: "OeisA355151.lean:L186. Recursive coefficient sequence c_r of the compositional inverse C(x) of h(x)."
+    - lean: OeisA355151.halfThetaRev
+      source: "paper/oeis_a355151.pdf (Section 2.1)"
+      note: "OeisA355151.lean:L192. Alternating half-theta reversion series C(x) = sum_{r >= 1} c_r x^r."
+    - lean: OeisA355151.a259938Coeff
+      source: "paper/oeis_a355151.pdf (Section 1)"
+      note: "OeisA355151.lean:L195. OEIS A259938 coefficient sequence r_r = (-1)^(r-1) c_r."
+    - lean: OeisA355151.oddSquareRevCoeff
+      source: "paper/oeis_a355151.pdf (Section 2.2, eq. (2.5))"
+      note: "OeisA355151.lean:L199. Coefficient sequence of the odd-square reversion series S(y)."
+    - lean: OeisA355151.oddSquareRev
+      source: "paper/oeis_a355151.pdf (Section 2.2)"
+      note: "OeisA355151.lean:L205. Odd-square reversion series S(y) = sum_{m >= 0} s_m y^(8m+1)."
+    - lean: OeisA355151.evenLiftSeries
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.8))"
+      note: "OeisA355151.lean:L209. Even-square lift w(z) = z + sum_{k >= 1} C(z)^(4k^2) satisfying C(z) = S(w(z))."
+    - lean: OeisA355151.mobiusThetaCoeff
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.5))"
+      note: "OeisA355151.lean:L213. Explicit binomial coefficient sequence a_n^(u) of the Mobius-Jacobi family."
+    - lean: OeisA355151.mobiusThetaSeries
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.5))"
+      note: "OeisA355151.lean:L218. One-parameter Mobius-Jacobi reversion series A^(u)(x) = C(x / (1 + u x))."
+    - lean: OeisA355151.a355151
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.1))"
+      note: "OeisA355151.lean:L221. OEIS A355151 sequence a_n = a_n^(1)."
+    - lean: OeisA355151.seriesA
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.1))"
+      note: "OeisA355151.lean:L224. OEIS A355151 generating series A(x) = A^(1)(x)."
+    - lean: OeisA355151.a354651
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.3))"
+      note: "OeisA355151.lean:L227. OEIS A354651 sequence b_n = a_n^(-1)."
+    - lean: OeisA355151.seriesB
+      source: "paper/oeis_a355151.pdf (Section 1, eq. (1.3))"
+      note: "OeisA355151.lean:L230. OEIS A354651 generating series B(x) = A^(-1)(x)."
+    - lean: OeisA355151.parityBlock
+      source: "paper/oeis_a355151.pdf (Theorem 1.2; Section 4, eq. (4.4))"
+      note: "OeisA355151.lean:L233. Octic parity invariant delta_m = a_(8m+1) mod 2 in {0, 1}."
+    - lean: OeisA355151.valBound8
+      source: "paper/oeis_a355151.pdf (Theorem 1.1, eq. (1.11))"
+      note: "OeisA355151.lean:L236. Sharp 8-periodic 2-adic valuation lower-bound profile (1, 0, 1, 2, 0, 1, 3, 2)."
+    - lean: OeisA355151.valBound16Mod8
+      source: "paper/oeis_a355151.pdf (Theorem 1.1, eq. (1.11))"
+      note: "OeisA355151.lean:L247. Refined 16-periodic 2-adic valuation lower-bound profile on c_r."
+  statements:
+    - lean: OeisA355151.thetaFour_eq_and_subst
+      source: "paper/oeis_a355151.pdf (Section 2.1)"
+      kind: theorem
+      note: "OeisA355151.lean:L609. Identity phi(-x) = 1 - 2 h(x) and exactness of bilateral theta substitution when [x^0] A = 0."
+    - lean: OeisA355151.halfThetaRev_spec
+      source: "paper/oeis_a355151.pdf (Section 2.1)"
+      kind: theorem
+      note: "OeisA355151.lean:L676. Two-sided formal reversion and uniqueness of C(x) for h(x) and R(x) for OEIS A259938."
+    - lean: OeisA355151.mobiusTheta_functional_equation
+      source: "paper/oeis_a355151.pdf (Section 1, eqs. (1.5)-(1.6); Section 2.1)"
+      kind: theorem
+      note: "OeisA355151.lean:L814. Functional equations, uniqueness, inverse binomial recovery, and Mobius conjugacy for A^(u)(x)."
+    - lean: OeisA355151.a355151_and_a354651_spec
+      source: "paper/oeis_a355151.pdf (Theorem 1.5; Section 2.1)"
+      kind: theorem
+      note: "OeisA355151.lean:L887. Unique specifications, Mobius duality, and Hanna's functional equations (1) and (5) for A355151 and A354651."
+    - lean: OeisA355151.oddSquareRev_and_lagrange
+      source: "paper/oeis_a355151.pdf (Section 2.2, eq. (2.5))"
+      kind: theorem
+      note: "OeisA355151.lean:L1337. Odd-square reversion S(y), lift C(z) = S(w(z)), and integer Lagrange-Burmann identity (8m+1) s_m = [q^m] psi(q)^(-(8m+1))."
+    - lean: OeisA355151.evenLiftSeries_localization_mod_eight
+      source: "paper/oeis_a355151.pdf (Theorem 1.1; Section 3.2)"
+      kind: theorem
+      note: "OeisA355151.lean:L2721. Single-monomial modulo-8 localization of the even-square lift w(z)."
+    - lean: OeisA355151.halfThetaRev_shift_congruences
+      source: "paper/oeis_a355151.pdf (Theorem 1.1, eqs. (1.10)-(1.11); Section 3.3)"
+      kind: theorem
+      note: "OeisA355151.lean:L3381. Full 2-adic shift congruences and 8- and 16-periodic valuation lower bounds for c_r and A259938."
+    - lean: OeisA355151.mobiusTheta_mod_two_and_infinitude
+      source: "paper/oeis_a355151.pdf (Theorem 1.2(1); Section 4)"
+      kind: theorem
+      note: "OeisA355151.lean:L4587. Octic 6-way parity constancy and odd-u invariance of A^(u), plus unconditional Cartier infinitude of both parity classes."
+    - lean: OeisA355151.mobiusTheta_mod_four_hierarchy
+      source: "paper/oeis_a355151.pdf (Theorem 1.2(2), eq. (1.12); Section 5.1)"
+      kind: theorem
+      note: "OeisA355151.lean:L5710. Universal (C.3) congruence, modulo-4 prefix-sum laws, and period-16 second-difference congruence for all odd u."
+    - lean: OeisA355151.mobiusTheta_mod_eight_supercongruences
+      source: "paper/oeis_a355151.pdf (Theorem 1.2(3), eq. (1.13); Section 5.2)"
+      kind: theorem
+      note: "OeisA355151.lean:L5798. Universal modulo-8 octad and hexadecad supercongruences for all odd u."
+    - lean: OeisA355151.halfThetaRev_and_mobiusTheta_mod_three
+      source: "paper/oeis_a355151.pdf (Theorem 1.4, eq. (1.14); Section 6)"
+      kind: theorem
+      note: "OeisA355151.lean:L6203. Complementary 3-adic shift congruences for c_r and 2-term/5-term modulo-3 recurrences for A^(u) when 3 does not divide u."
+    - lean: OeisA355151.jacobi_product_and_lambert_identities
+      source: "paper/oeis_a355151.pdf (Theorem 1.5, eqs. (1.15)-(1.16); Section 7.1)"
+      kind: theorem
+      note: "OeisA355151.lean:L7836. Jacobi triple product, Euler cube identity, two- and four-square Lambert identities, and substituted A^(u) laws."
+    - lean: OeisA355151.halfThetaRev_two_adic_spectrum_sharp
+      source: "paper/oeis_a355151.pdf (Theorem 1.1; Section 7.2, Tables 1-2)"
+      kind: theorem
+      note: "OeisA355151.lean:L8481. Verified initial terms, c_38 == 8 (mod 16), and sharpness of valBound8 across all 8 residue classes modulo 8."
+    - lean: OeisA355151.a355151_hanna_conjectures
+      source: "paper/oeis_a355151.pdf (Corollary 1.3, eq. (1.2); Section 5.1)"
+      kind: theorem
+      note: "OeisA355151.lean:L8571. Unique existence and complete proof of Paul D. Hanna's conjectures (C.1), (C.2), and (C.3) for OEIS A355151."
+    - lean: OeisA355151.a354651_hanna_conjectures
+      source: "paper/oeis_a355151.pdf (Corollary 1.3, eq. (1.2); Section 5.1)"
+      kind: theorem
+      note: "OeisA355151.lean:L8581. Unique existence, parallel congruences (C.1)-(C.3), and parity coincidence b_n == a_n (mod 2) for OEIS A354651."

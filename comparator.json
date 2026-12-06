@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA355151.thetaFour_eq_and_subst",
+    "OeisA355151.halfThetaRev_spec",
+    "OeisA355151.mobiusTheta_functional_equation",
+    "OeisA355151.a355151_and_a354651_spec",
+    "OeisA355151.oddSquareRev_and_lagrange",
+    "OeisA355151.evenLiftSeries_localization_mod_eight",
+    "OeisA355151.halfThetaRev_shift_congruences",
+    "OeisA355151.mobiusTheta_mod_two_and_infinitude",
+    "OeisA355151.mobiusTheta_mod_four_hierarchy",
+    "OeisA355151.mobiusTheta_mod_eight_supercongruences",
+    "OeisA355151.halfThetaRev_and_mobiusTheta_mod_three",
+    "OeisA355151.jacobi_product_and_lambert_identities",
+    "OeisA355151.halfThetaRev_two_adic_spectrum_sharp",
+    "OeisA355151.a355151_hanna_conjectures",
+    "OeisA355151.a354651_hanna_conjectures"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
